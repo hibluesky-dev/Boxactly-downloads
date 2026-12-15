@@ -1,0 +1,38 @@
+name: Publish iPhone Web Clip
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing release tag
+        default: v0.7.0
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/webclip.yml']
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Attach the removable Web Clip with Apple's profile content type
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || 'v0.7.0' }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$VERSION")
+          if jq -e 'any(.assets[]; .name=="ios.mobileconfig")' <<<"$release" >/dev/null; then
+            echo "The profile already exists. Leaving it unchanged."
+            exit 0
+          fi
+          id=$(jq -er '.id' <<<"$release")
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/site/ios.mobileconfig?ref=$GITHUB_SHA" > ios.mobileconfig
+          curl --fail-with-body -sS --request POST \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Content-Type: application/x-apple-aspen-config" \
+            --data-binary @ios.mobileconfig \
+            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$id/assets?name=ios.mobileconfig" \
+            | jq -e '.content_type == "application/x-apple-aspen-config"'
