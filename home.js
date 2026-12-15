@@ -33,3 +33,36 @@ for (const modal of document.querySelectorAll('dialog')) {
         event.clientY < box.top || event.clientY > box.bottom) modal.close();
   };
 }
+
+// 仅响应用户的下载操作，注册范围限于描述文件，不接管主页或游戏。
+const profileLink = document.querySelector('#profile');
+profileLink.onclick = async event => {
+  if (!('serviceWorker' in navigator) || event.metaKey || event.ctrlKey) return;
+  event.preventDefault();
+  if (profileLink.ariaBusy === 'true') return;
+  profileLink.ariaBusy = 'true';
+  profileLink.textContent = '正在准备下载…';
+  try {
+    await Promise.race([
+      prepareProfile(),
+      new Promise(resolve => setTimeout(resolve, 3500))
+    ]);
+  } catch {
+    // 私密浏览等环境可能禁用 Service Worker，仍可按普通附件下载。
+  }
+  profileLink.textContent = '下载 iPhone 描述文件';
+  profileLink.ariaBusy = 'false';
+  location.assign(profileLink.href);
+};
+
+async function prepareProfile() {
+  const registration = await navigator.serviceWorker.register('profile-format.js', {scope: 'ios.mobileconfig'});
+  if (registration.active?.state === 'activated') return;
+  const worker = registration.installing || registration.waiting || registration.active;
+  if (!worker) return;
+  await new Promise(resolve => {
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'activated' || worker.state === 'redundant') resolve();
+    });
+  });
+}
