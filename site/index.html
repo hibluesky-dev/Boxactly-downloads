@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/box.png">
 <link rel="apple-touch-icon" href="assets/box.png">
 <link rel="stylesheet" href="style.css">
-<script defer src="home.js"></script>
+<script defer src="home.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -61,8 +61,8 @@
  <h3>也可以安装描述文件</h3>
  <p>这个未签名的描述文件只添加一个可移除的网页图标，不含证书、VPN 或设备管理。游戏仍需联网。</p>
  <ol><li>在 Safari 中点下方按钮，允许下载。</li><li>打开「设置」→「已下载描述文件」，核对只有「刚好一箱」网页剪辑，再点「安装」。</li></ol>
- <a class="btn primary" href="ios.mobileconfig">下载 iPhone 描述文件</a>
- <p class="note">若浏览器只显示文件内容，或系统限制安装，请用上方的 Safari 添加方式。</p>
+ <a class="btn primary" id="profile" href="ios.mobileconfig">下载 iPhone 描述文件</a>
+ <p class="note">如果只下载了文件、没有出现「已下载描述文件」，请用上方的 Safari 添加方式。</p>
 </dialog>
 <dialog id="help" aria-labelledby="how-title">
  <form method="dialog"><button aria-label="关闭">×</button></form>
