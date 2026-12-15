@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刚好一箱 · Boxactly! 试玩与下载</title>
+<meta name="description" content="挑出堆叠的方块，刚好装满每一箱。30 个关卡、6 套画风，还有无尽挑战。可在线试玩或下载 Android 试玩包。">
+<meta name="theme-color" content="#ffdf83">
+<link rel="icon" href="assets/box.png">
+<link rel="apple-touch-icon" href="assets/box.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="home.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 2.6L21 10Q24 12 21 14L8 21.4Q5 23 5 20Z" fill="currentColor"/></symbol>
+ <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 18.5h4"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+ <symbol id="star" viewBox="0 0 40 40"><path d="M20 1Q23 17 39 20Q23 23 20 39Q17 23 1 20Q17 17 20 1Z" fill="#fff8dc"/></symbol>
+</svg>
+<header>
+ <div class="brand"><img src="assets/box.png" width="44" height="44" alt="">Boxactly!</div>
+ <nav><button data-open="help">怎么玩</button><a href="https://github.com/hibluesky-dev/Boxactly-downloads/releases/latest">更新记录</a></nav>
+</header>
+<main>
+ <section class="intro">
+  <h1>刚好一箱<span aria-hidden="true">!</span></h1>
+  <p class="tagline">挑出方块，刚好装满每一箱。</p>
+  <p class="stats">30 个关卡 <b>·</b> 6 套画风 <b>·</b> 无尽挑战</p>
+  <div class="actions">
+   <a class="btn primary" id="start" href="play/"><svg><use href="#play"/></svg>直接试玩</a>
+   <button class="btn" data-open="iphone"><svg><use href="#phone"/></svg>iPhone 安装</button>
+   <a class="btn" href="https://github.com/hibluesky-dev/Boxactly-downloads/releases/download/v0.7.0/Boxactly-v0.7.0.apk"><svg><use href="#down"/></svg>Android 下载</a>
+  </div>
+  <p class="meta">试玩版 v0.7.0　·　Android 仅支持 ARM64（32 MB）</p>
+  <div class="share">
+   <button data-open="share" aria-label="放大试玩二维码"><img src="assets/Boxactly-QR.png" width="94" height="94" alt="刚好一箱试玩二维码"></button>
+   <div><strong>扫码，用手机玩</strong><br><a href="assets/Boxactly-QR.png" download>保存二维码</a></div>
+  </div>
+ </section>
+ <section class="gallery" aria-label="画风预览">
+  <div class="stage">
+   <svg class="spark a"><use href="#star"/></svg><svg class="spark b"><use href="#star"/></svg>
+   <i class="brick square" aria-hidden="true"><u></u></i><i class="brick elbow" aria-hidden="true"></i>
+   <div class="frame"><img id="screen" src="assets/E.png" alt="苏打果冻画风，第 30 关实机截图" width="720" height="1366"></div>
+  </div>
+  <div class="picker">
+   <button id="prev" aria-label="上一套画风"><svg><use href="#arrow"/></svg></button>
+   <div><strong id="skin" aria-live="polite">苏打果冻</strong><div id="dots" aria-hidden="true"></div></div>
+   <button id="next" aria-label="下一套画风"><svg><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+</main>
+<footer>进度和试玩记录保存在本机。打开游戏时会联网检查版本。<button data-open="share">分享游戏</button></footer>
+<dialog id="iphone" aria-labelledby="i-title">
+ <form method="dialog"><button aria-label="关闭">×</button></form>
+ <h2 id="i-title">把游戏放到 iPhone 主屏幕</h2>
+ <p>推荐用 Safari 打开<a href="play/">游戏页面</a>，点「分享」→「添加到主屏幕」，再点「添加」。以后点图标就能玩。</p>
+ <hr>
+ <h3>也可以安装描述文件</h3>
+ <p>这个未签名的描述文件只添加一个可移除的网页图标，不含证书、VPN 或设备管理。游戏仍需联网。</p>
+ <ol><li>在 Safari 中点下方按钮，允许下载。</li><li>打开「设置」→「已下载描述文件」，核对只有「刚好一箱」网页剪辑，再点「安装」。</li></ol>
+ <a class="btn primary" href="ios.mobileconfig">下载 iPhone 描述文件</a>
+ <p class="note">若浏览器只显示文件内容，或系统限制安装，请用上方的 Safari 添加方式。</p>
+</dialog>
+<dialog id="help" aria-labelledby="how-title">
+ <form method="dialog"><button aria-label="关闭">×</button></form>
+ <h2 id="how-title">怎样刚好装满一箱？</h2>
+ <ol><li>轻点最上面亮着的方块，自动放进箱子。被压住的要等上层移开。</li><li>从第 2 关起，长按可以选位置，也能直接拖到空格。</li><li>放不下的先留在暂放台。腾出空位后，点带箭头的方块把它装回去。</li></ol>
+ <p>点左上角的设置，可以换画风、选关或关闭声音。第 30 关连续失败后，可以开启分步提示。</p>
+ <a class="btn primary" href="play/">开始装箱</a>
+</dialog>
+<dialog id="share" aria-labelledby="qr-title">
+ <form method="dialog"><button aria-label="关闭">×</button></form>
+ <h2 id="qr-title">刚好一箱</h2>
+ <img class="bigqr" src="assets/Boxactly-QR.png" alt="扫码打开试玩首页">
+ <a class="btn primary" href="assets/Boxactly-QR.png" download>保存二维码</a>
+</dialog>
+</body>
+</html>
